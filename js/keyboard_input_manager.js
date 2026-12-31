@@ -73,6 +73,13 @@ KeyboardInputManager.prototype.listen = function () {
   this.bindButtonPress(".restart-button", this.restart);
   this.bindButtonPress(".keep-playing-button", this.keepPlaying);
 
+  var directionButtons = document.querySelectorAll(".direction-controls button");
+  Array.prototype.forEach.call(directionButtons, function (button) {
+    button.addEventListener("click", function () {
+      self.emit("move", Number(button.getAttribute("data-direction")));
+    });
+  });
+
   // Respond to swipe events
   var touchStartClientX, touchStartClientY;
   var gameContainer = document.getElementsByClassName("game-container")[0];

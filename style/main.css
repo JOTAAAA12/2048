@@ -10,17 +10,18 @@ html, body {
 body {
   margin: 80px 0; }
 
-.heading:after {
-  content: "";
-  display: block;
-  clear: both; }
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px; }
 
 h1.title {
-  font-size: 80px;
+  font-size: 38px;
   font-weight: bold;
-  margin: 0;
-  display: block;
-  float: left; }
+  margin: 0; }
 
 @-webkit-keyframes move-up {
   0% {
@@ -47,21 +48,20 @@ h1.title {
     top: -50px;
     opacity: 0; } }
 .scores-container {
-  float: right;
   text-align: right; }
 
 .score-container, .best-container {
   position: relative;
   display: inline-block;
   background: #bbada0;
-  padding: 15px 25px;
+  padding: 15px 12px;
+  min-width: 52px;
   font-size: 25px;
   height: 25px;
   line-height: 47px;
   font-weight: bold;
   border-radius: 3px;
   color: white;
-  margin-top: 8px;
   text-align: center; }
   .score-container:after, .best-container:after {
     position: absolute;
@@ -90,10 +90,10 @@ h1.title {
     animation-fill-mode: both; }
 
 .score-container:after {
-  content: "Score"; }
+  content: "Pontos"; }
 
 .best-container:after {
-  content: "Best"; }
+  content: "Recorde"; }
 
 p {
   margin-top: 0;
@@ -550,8 +550,26 @@ hr {
   text-align: center;
   float: right; }
 
-.game-explanation {
-  margin-top: 50px; }
+.direction-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 20px; }
+  .direction-controls button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: #766250;
+    color: #f9f6f2;
+    font: bold 24px/1 Arial, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation; }
+  .direction-controls button:active {
+    background: #59493b; }
+  .direction-controls button:focus-visible {
+    outline: 2px solid #59493b;
+    outline-offset: 2px; }
 
 @media screen and (max-width: 520px) {
   html, body {
@@ -562,20 +580,15 @@ hr {
     padding: 0 20px; }
 
   h1.title {
-    font-size: 27px;
-    margin-top: 15px; }
+    width: 100%;
+    font-size: 27px; }
 
   .container {
     width: 280px;
     margin: 0 auto; }
 
   .score-container, .best-container {
-    margin-top: 0;
-    padding: 15px 10px;
-    min-width: 40px; }
-
-  .heading {
-    margin-bottom: 10px; }
+    padding: 15px 10px; }
 
   .game-intro {
     width: 55%;
