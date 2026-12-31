@@ -568,6 +568,13 @@ hr {
 
   .tile .tile-name {
     font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .tile.tile-16 .tile-name,
+  .tile.tile-64 .tile-name {
+    max-width: none;
+    transform: scaleX(0.82);
   }
 
   .tile.tile-super .tile-emoji {
