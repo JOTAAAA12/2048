@@ -73,7 +73,11 @@ KeyboardInputManager.prototype.listen = function () {
   this.bindButtonPress(".restart-button", this.restart);
   this.bindButtonPress(".keep-playing-button", this.keepPlaying);
 
-  var directionButtons = document.querySelectorAll(".direction-controls button");
+  document.querySelector(".undo-button").addEventListener("click", function () {
+    self.emit("undo");
+  });
+
+  var directionButtons = document.querySelectorAll(".direction-controls button[data-direction]");
   Array.prototype.forEach.call(directionButtons, function (button) {
     button.addEventListener("click", function () {
       self.emit("move", Number(button.getAttribute("data-direction")));
