@@ -524,6 +524,16 @@ hr {
     outline: 2px solid #59493b;
     outline-offset: 2px;
   }
+
+  .undo-button {
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+
+  .undo-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 }
 
 @include smaller($mobile-threshold) {

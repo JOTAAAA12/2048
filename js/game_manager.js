@@ -7,6 +7,7 @@ function GameManager(size, InputManager, Actuator, StorageManager) {
   this.startTiles     = 2;
 
   this.inputManager.on("move", this.move.bind(this));
+  this.inputManager.on("undo", this.undo.bind(this));
   this.inputManager.on("restart", this.restart.bind(this));
   this.inputManager.on("keepPlaying", this.keepPlaying.bind(this));
 
@@ -34,15 +35,11 @@ GameManager.prototype.isGameTerminated = function () {
 // Set up the game
 GameManager.prototype.setup = function () {
   var previousState = this.storageManager.getGameState();
+  this.undoState = null;
 
   // Reload the game from a previous game if present
   if (previousState) {
-    this.grid        = new Grid(previousState.grid.size,
-                                previousState.grid.cells); // Reload grid
-    this.score       = previousState.score;
-    this.over        = previousState.over;
-    this.won         = previousState.won;
-    this.keepPlaying = previousState.keepPlaying;
+    this.restoreState(previousState);
   } else {
     this.grid        = new Grid(this.size);
     this.score       = 0;
@@ -55,6 +52,22 @@ GameManager.prototype.setup = function () {
   }
 
   // Update the actuator
+  this.actuate();
+};
+
+GameManager.prototype.restoreState = function (state) {
+  this.grid        = new Grid(state.grid.size, state.grid.cells);
+  this.score       = state.score;
+  this.over        = state.over;
+  this.won         = state.won;
+  this.keepPlaying = state.keepPlaying;
+};
+
+GameManager.prototype.undo = function () {
+  if (!this.undoState) return;
+
+  this.restoreState(this.undoState);
+  this.undoState = null;
   this.actuate();
 };
 
@@ -93,7 +106,8 @@ GameManager.prototype.actuate = function () {
     over:       this.over,
     won:        this.won,
     bestScore:  this.storageManager.getBestScore(),
-    terminated: this.isGameTerminated()
+    terminated: this.isGameTerminated(),
+    canUndo:     !!this.undoState
   });
 
 };
@@ -138,6 +152,7 @@ GameManager.prototype.move = function (direction) {
   var vector     = this.getVector(direction);
   var traversals = this.buildTraversals(vector);
   var moved      = false;
+  var previousState = this.serialize();
 
   // Save the current tile positions and remove merger information
   this.prepareTiles();
@@ -180,6 +195,7 @@ GameManager.prototype.move = function (direction) {
   });
 
   if (moved) {
+    this.undoState = previousState;
     this.addRandomTile();
 
     if (!this.movesAvailable()) {
