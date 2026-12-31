@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>2048</title>
+  <title>Do telefone à IA</title>
 
   <link href="style/main.css" rel="stylesheet" type="text/css">
-  <link rel="shortcut icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
-  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x1096.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone 5+ -->
-  <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x920.png"  media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone, retina -->
+  <link rel="icon" type="image/png" href="meta/icone-telefone.png">
+  <link rel="apple-touch-icon" href="meta/icone-telefone.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
@@ -27,16 +25,16 @@
     </div>
 
     <div class="above-game">
-      <p class="game-intro" lang="pt-BR">Junte peças iguais e chegue à <strong>última peça!</strong></p>
-      <a class="restart-button">New Game</a>
+      <p class="game-intro">Junte peças iguais e chegue à <strong>última peça!</strong></p>
+      <a class="restart-button">Novo jogo</a>
     </div>
 
     <div class="game-container">
       <div class="game-message">
         <p></p>
         <div class="lower">
-	        <a class="keep-playing-button">Keep going</a>
-          <a class="retry-button">Try again</a>
+          <a class="keep-playing-button">Continuar</a>
+          <a class="retry-button">Tentar de novo</a>
         </div>
       </div>
 
@@ -72,16 +70,22 @@
       </div>
     </div>
 
-    <p class="game-explanation" lang="pt-BR">
-      <strong class="important">Como jogar:</strong> Use as <strong>setas do teclado</strong> ou deslize no tabuleiro. Ao juntar duas peças iguais, elas formam a próxima peça.
+    <div class="direction-controls" role="group" aria-label="Setas para mover as peças">
+      <button type="button" data-direction="3" aria-label="Mover para a esquerda">←</button>
+      <button type="button" data-direction="0" aria-label="Mover para cima">↑</button>
+      <button type="button" data-direction="2" aria-label="Mover para baixo">↓</button>
+      <button type="button" data-direction="1" aria-label="Mover para a direita">→</button>
+    </div>
+
+    <p class="game-explanation">
+      <strong class="important">Como jogar:</strong> Toque nas setas da tela, use as setas do teclado ou deslize no tabuleiro. Ao juntar duas peças iguais, elas formam a próxima peça.
     </p>
     <hr>
     <p>
-    <strong class="important">Note:</strong> This site is the official version of 2048. You can play it on your phone via <a href="http://git.io/2048">http://git.io/2048.</a> All other apps or sites are derivatives or fakes, and should be used with caution.
+      Esta é uma versão pessoal do <a href="https://github.com/gabrielecirulli/2048">2048</a>, criado por Gabriele Cirulli. O código usa a <a href="LICENSE.txt">licença MIT</a> e a fonte Clear Sans, da Intel, usa a <a href="style/fonts/LICENSE-Apache-2.0.txt">licença Apache 2.0</a>.
     </p>
-    <hr>
     <p>
-    Created by <a href="http://gabrielecirulli.com" target="_blank">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank">Threes by Asher Vollmer.</a>
+      O 2048 foi baseado em 1024, da Veewo Studio, e tem um conceito semelhante ao de Threes, de Asher Vollmer.
     </p>
   </div>
 

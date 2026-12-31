@@ -36,15 +36,18 @@ body {
 }
 
 .heading {
-  @include clearfix;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
 }
 
 h1.title {
-  font-size: 80px;
+  font-size: 38px;
   font-weight: bold;
   margin: 0;
-  display: block;
-  float: left;
 }
 
 @include keyframes(move-up) {
@@ -60,7 +63,6 @@ h1.title {
 }
 
 .scores-container {
-  float: right;
   text-align: right;
 }
 
@@ -70,14 +72,14 @@ h1.title {
   position: relative;
   display: inline-block;
   background: $game-container-background;
-  padding: 15px 25px;
+  padding: 15px 12px;
+  min-width: 52px;
   font-size: $height;
   height: $height;
   line-height: $height + 22px;
   font-weight: bold;
   border-radius: 3px;
   color: white;
-  margin-top: 8px;
   text-align: center;
 
   &:after {
@@ -107,11 +109,11 @@ h1.title {
 }
 
 .score-container:after {
-  content: "Score";
+  content: "Pontos";
 }
 
 .best-container:after {
-  content: "Best";
+  content: "Recorde";
 }
 
 p {
@@ -496,8 +498,32 @@ hr {
   float: right;
 }
 
-.game-explanation {
-  margin-top: 50px;
+.direction-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 20px;
+
+  button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: #766250;
+    color: $bright-text-color;
+    font: bold 24px/1 Arial, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:active {
+    background: #59493b;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #59493b;
+    outline-offset: 2px;
+  }
 }
 
 @include smaller($mobile-threshold) {
@@ -519,8 +545,8 @@ hr {
   }
 
   h1.title {
+    width: 100%;
     font-size: 27px;
-    margin-top: 15px;
   }
 
   .container {
@@ -529,13 +555,7 @@ hr {
   }
 
   .score-container, .best-container {
-    margin-top: 0;
     padding: 15px 10px;
-    min-width: 40px;
-  }
-
-  .heading {
-    margin-bottom: 10px;
   }
 
   // Show intro and restart button side by side
