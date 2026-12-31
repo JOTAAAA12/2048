@@ -62,7 +62,19 @@ HTMLActuator.prototype.addTile = function (tile) {
   this.applyClasses(wrapper, classes);
 
   inner.classList.add("tile-inner");
-  inner.textContent = tile.value;
+
+  var nivel = Math.round(Math.log(tile.value) / Math.LN2);
+  var peca = pecas[Math.min(nivel, pecas.length) - 1];
+  // Ao continuar depois da vitória, cada nível repete mais uma vez o último emoji.
+  var repeticoes = Math.max(1, nivel - pecas.length + 1);
+  var emoji = document.createElement("span");
+  emoji.className = "tile-emoji";
+  emoji.textContent = new Array(repeticoes + 1).join(peca.emoji + "\u200b");
+  var nome = document.createElement("span");
+  nome.className = "tile-name";
+  nome.textContent = peca.nome;
+  inner.appendChild(emoji);
+  inner.appendChild(nome);
 
   if (tile.previousPosition) {
     // Make sure that the tile gets rendered in the previous position first
