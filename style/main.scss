@@ -323,6 +323,34 @@ hr {
     z-index: 10;
 
     font-size: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tile-emoji {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 36px;
+    line-height: 1.1;
+    max-width: 100%;
+  }
+
+  .tile-name {
+    color: #211c16;
+    font-size: 15px;
+    line-height: 1.1;
+    margin-top: 3px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  &.tile-super .tile-emoji {
+    font-size: 22px;
+  }
+
+  &.tile-super .tile-name {
+    color: inherit;
   }
 
   // Movement transition
@@ -532,6 +560,25 @@ hr {
   // Rest of the font-size adjustments in the tile class
   .tile .tile-inner {
     font-size: 35px;
+  }
+
+  .tile .tile-emoji {
+    font-size: 22px;
+  }
+
+  .tile .tile-name {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .tile.tile-16 .tile-name,
+  .tile.tile-64 .tile-name {
+    max-width: none;
+    transform: scaleX(0.82);
+  }
+
+  .tile.tile-super .tile-emoji {
+    font-size: 13px;
   }
 
   .game-message {
